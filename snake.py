@@ -17,13 +17,14 @@ def new_game():
     snake = []
     snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
     score = 0
+    speed = 8
     direction = pygame.K_RIGHT
     food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
     food_y = random.randrange(0, SCREEN_HEIGHT, CELL_SIZE)
     while [food_x, food_y] in snake:
         food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
         food_y = random.randrange(0, SCREEN_HEIGHT, CELL_SIZE)
-    return snake, direction, score, food_x, food_y
+    return snake, direction, score, food_x, food_y, speed
 
 font = pygame.font.Font(None, 36)
 clock = pygame.time.Clock()
@@ -31,7 +32,7 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("Snake Game - Press R to restart or Q to quit")
 
 running = True
-snake, direction, score, food_x, food_y = new_game()
+snake, direction, score, food_x, food_y, speed = new_game()
 
 while running:
     for event in pygame.event.get():
@@ -47,7 +48,7 @@ while running:
             elif event.key == pygame.K_DOWN and direction != pygame.K_UP:
                 direction = pygame.K_DOWN
             elif event.key in (pygame.K_SPACE, pygame.K_r):
-                snake, direction, score, food_x, food_y = new_game()
+                snake, direction, score, food_x, food_y, speed = new_game()
 
     head_x = snake[-1][0]
     head_y = snake[-1][1]
@@ -69,6 +70,7 @@ while running:
         snake = []
         snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
         score = 0
+        speed = 8
         direction = pygame.K_RIGHT
         continue
 
@@ -80,11 +82,13 @@ while running:
         snake = []
         snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
         score = 0
+        speed = 8
         direction = pygame.K_RIGHT
         continue
 
     if head_x == food_x and head_y == food_y:
         score += 10
+        speed += 1
         while True:
             food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
             food_y = random.randrange(0, SCREEN_HEIGHT, CELL_SIZE)
@@ -108,6 +112,6 @@ while running:
     screen.blit(score_text, [10, 10])
 
     pygame.display.flip()
-    clock.tick(15)
+    clock.tick(speed)
 
 pygame.quit()
