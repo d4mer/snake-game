@@ -17,6 +17,7 @@ def new_game():
     snake = []
     snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
     score = 0
+    level = 1
     speed = 8.0
     direction = pygame.K_RIGHT
     food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
@@ -24,7 +25,7 @@ def new_game():
     while [food_x, food_y] in snake:
         food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
         food_y = random.randrange(0, SCREEN_HEIGHT, CELL_SIZE)
-    return snake, direction, score, food_x, food_y, speed
+    return snake, direction, score, food_x, food_y, speed, level
 
 font = pygame.font.Font(None, 36)
 clock = pygame.time.Clock()
@@ -32,7 +33,7 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("Snake Game - Press R to restart or Q to quit")
 
 running = True
-snake, direction, score, food_x, food_y, speed = new_game()
+snake, direction, score, food_x, food_y, speed, level = new_game()
 
 while running:
     for event in pygame.event.get():
@@ -89,6 +90,8 @@ while running:
     if head_x == food_x and head_y == food_y:
         score += 10
         speed += 0.5
+        if score % 100 == 0:
+            level += 1
         while True:
             food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
             food_y = random.randrange(0, SCREEN_HEIGHT, CELL_SIZE)
@@ -108,7 +111,7 @@ while running:
             color = GREEN
         pygame.draw.rect(screen, color, (segment[0], segment[1], CELL_SIZE, CELL_SIZE))
 
-    score_text = font.render("Score: " + str(score), True, WHITE)
+    score_text = font.render("Score: " + str(score) + " - Level: " + str(level), True, WHITE)
     screen.blit(score_text, [10, 10])
 
     pygame.display.flip()
