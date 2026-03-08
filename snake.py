@@ -17,7 +17,7 @@ def new_game():
     snake = []
     snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
     score = 0
-    speed = 8
+    speed = 8.0
     direction = pygame.K_RIGHT
     food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
     food_y = random.randrange(0, SCREEN_HEIGHT, CELL_SIZE)
@@ -70,7 +70,7 @@ while running:
         snake = []
         snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
         score = 0
-        speed = 8
+        speed = 8.0
         direction = pygame.K_RIGHT
         continue
 
@@ -82,13 +82,13 @@ while running:
         snake = []
         snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
         score = 0
-        speed = 8
+        speed = 8.0
         direction = pygame.K_RIGHT
         continue
 
     if head_x == food_x and head_y == food_y:
         score += 10
-        speed += 1
+        speed += 0.5
         while True:
             food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
             food_y = random.randrange(0, SCREEN_HEIGHT, CELL_SIZE)
@@ -112,6 +112,6 @@ while running:
     screen.blit(score_text, [10, 10])
 
     pygame.display.flip()
-    clock.tick(speed)
+    clock.tick(int(speed))
 
 pygame.quit()
