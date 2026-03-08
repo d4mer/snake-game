@@ -90,7 +90,7 @@ while running:
     if head_x == food_x and head_y == food_y:
         score += 10
         speed += 0.5
-        if score % 100 == 0:
+        if score % 80 == 0:
             level += 1
         while True:
             food_x = random.randrange(0, SCREEN_WIDTH, CELL_SIZE)
