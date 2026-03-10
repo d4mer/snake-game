@@ -134,6 +134,9 @@ try:
                 running = False
             if event.type == pygame.KEYDOWN and event.key == pygame.K_l:
                 show_leaderboard = True
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_n:
+                player_name = get_player_name()
+                snake, direction, score, food_x, food_y, speed, level = new_game()
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_LEFT and direction != pygame.K_RIGHT:
                     direction = pygame.K_LEFT
@@ -164,6 +167,8 @@ try:
             top_score = get_top_score()
             message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Top: " + str(top_score), True, WHITE)
             screen.blit(message, [SCREEN_WIDTH // 2 - message.get_width() // 2, SCREEN_HEIGHT // 2])
+            prompt2 = font.render("Press N for new player", True, WHITE)
+            screen.blit(prompt2, [SCREEN_WIDTH // 2 - prompt2.get_width() // 2, SCREEN_HEIGHT // 2 + 30])
             pygame.display.flip()
             waiting = True
             while waiting:
@@ -172,6 +177,39 @@ try:
                         running = False
                         waiting = False
                     if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                        snake, direction, score, food_x, food_y, speed, level = new_game()
+                        waiting = False
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_n:
+                        player_name = get_player_name()
+                        snake, direction, score, food_x, food_y, speed, level = new_game()
+                        waiting = False
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_l:
+                        show_leaderboard = True
+                        waiting = False
+            if not running:
+                break
+            continue
+
+        if [head_x, head_y] in snake:
+            logger.warning(f"Game over - Self collision! Score: {score}, Level: {level}")
+            save_score(score, level, player_name)
+            top_score = get_top_score()
+            message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Top: " + str(top_score), True, WHITE)
+            screen.blit(message, [SCREEN_WIDTH // 2 - message.get_width() // 2, SCREEN_HEIGHT // 2])
+            prompt2 = font.render("Press N for new player", True, WHITE)
+            screen.blit(prompt2, [SCREEN_WIDTH // 2 - prompt2.get_width() // 2, SCREEN_HEIGHT // 2 + 30])
+            pygame.display.flip()
+            waiting = True
+            while waiting:
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        running = False
+                        waiting = False
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                        snake, direction, score, food_x, food_y, speed, level = new_game()
+                        waiting = False
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_n:
+                        player_name = get_player_name()
                         snake, direction, score, food_x, food_y, speed, level = new_game()
                         waiting = False
                     if event.type == pygame.KEYDOWN and event.key == pygame.K_l:
