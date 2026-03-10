@@ -49,7 +49,7 @@ while running:
             elif event.key == pygame.K_DOWN and direction != pygame.K_UP:
                 direction = pygame.K_DOWN
             elif event.key in (pygame.K_SPACE, pygame.K_r):
-                snake, direction, score, food_x, food_y, speed = new_game()
+                snake, direction, score, food_x, food_y, speed, level = new_game()
 
     head_x = snake[-1][0]
     head_y = snake[-1][1]
@@ -64,7 +64,7 @@ while running:
         head_y += CELL_SIZE
 
     if head_x < 0 or head_x >= SCREEN_WIDTH or head_y < 0 or head_y >= SCREEN_HEIGHT:
-        message = font.render("Score: " + str(score) + " - Press R to restart", True, WHITE)
+        message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Press R to restart", True, WHITE)
         screen.blit(message, [SCREEN_WIDTH // 2 - message.get_width() // 2, SCREEN_HEIGHT // 2])
         pygame.display.flip()
         pygame.time.wait(2000)
@@ -72,11 +72,12 @@ while running:
         snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
         score = 0
         speed = 8.0
+        level = 1
         direction = pygame.K_RIGHT
         continue
 
     if [head_x, head_y] in snake:
-        message = font.render("Score: " + str(score) + " - Press R", True, WHITE)
+        message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Press R", True, WHITE)
         screen.blit(message, [SCREEN_WIDTH // 2 - message.get_width() // 2, SCREEN_HEIGHT // 2])
         pygame.display.flip()
         pygame.time.wait(2000)
@@ -84,6 +85,7 @@ while running:
         snake.append([SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2])
         score = 0
         speed = 8.0
+        level = 1
         direction = pygame.K_RIGHT
         continue
 
