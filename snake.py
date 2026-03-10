@@ -14,9 +14,9 @@ def load_scores():
             return json.load(f)
     return []
 
-def save_score(score, level):
+def save_score(score, level, name):
     scores = load_scores()
-    scores.append({'score': score, 'level': level})
+    scores.append({'score': score, 'level': level, 'name': name})
     scores.sort(key=lambda x: x['score'], reverse=True)
     scores = scores[:10]
     with open(SCORES_FILE, 'w') as f:
@@ -32,11 +32,41 @@ def draw_leaderboard():
     title = font.render("LEADERBOARD", True, WHITE)
     screen.blit(title, [SCREEN_WIDTH // 2 - title.get_width() // 2, 50])
     for i, entry in enumerate(scores[:10]):
-        text = font.render(f"{i+1}. Score: {entry['score']} - Level: {entry['level']}", True, WHITE)
+        name = entry.get('name', 'Unknown')
+        text = font.render(f"{i+1}. {name}: {entry['score']} (Level {entry['level']})", True, WHITE)
         screen.blit(text, [SCREEN_WIDTH // 2 - text.get_width() // 2, 100 + i * 40])
     prompt = font.render("Press L to close", True, WHITE)
     screen.blit(prompt, [SCREEN_WIDTH // 2 - prompt.get_width() // 2, SCREEN_HEIGHT - 50])
     pygame.display.flip()
+
+def get_player_name():
+    name = ""
+    screen.fill(BLACK)
+    prompt = font.render("Enter your name:", True, WHITE)
+    screen.blit(prompt, [SCREEN_WIDTH // 2 - prompt.get_width() // 2, SCREEN_HEIGHT // 2 - 50])
+    pygame.display.flip()
+    
+    waiting = True
+    while waiting:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return "Player"
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_RETURN and name:
+                    waiting = False
+                elif event.key == pygame.K_BACKSPACE:
+                    name = name[:-1]
+                elif event.unicode.isalnum() or event.unicode in ('_', '-'):
+                    if len(name) < 15:
+                        name += event.unicode
+        screen.fill(BLACK)
+        prompt = font.render("Enter your name:", True, WHITE)
+        screen.blit(prompt, [SCREEN_WIDTH // 2 - prompt.get_width() // 2, SCREEN_HEIGHT // 2 - 50])
+        name_text = font.render(name + "_", True, WHITE)
+        screen.blit(name_text, [SCREEN_WIDTH // 2 - name_text.get_width() // 2, SCREEN_HEIGHT // 2 + 10])
+        pygame.display.flip()
+    
+    return name if name else "Player"
 
 logging.basicConfig(
     level=logging.DEBUG,
@@ -83,6 +113,7 @@ pygame.display.set_caption("Snake Game - Press R to restart or Q to quit")
 running = True
 show_leaderboard = False
 snake, direction, score, food_x, food_y, speed, level = new_game()
+player_name = get_player_name()
 
 try:
     while running:
@@ -129,7 +160,7 @@ try:
 
         if head_x < 0 or head_x >= SCREEN_WIDTH or head_y < 0 or head_y >= SCREEN_HEIGHT:
             logger.warning(f"Game over - Wall collision! Score: {score}, Level: {level}")
-            save_score(score, level)
+            save_score(score, level, player_name)
             top_score = get_top_score()
             message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Top: " + str(top_score), True, WHITE)
             screen.blit(message, [SCREEN_WIDTH // 2 - message.get_width() // 2, SCREEN_HEIGHT // 2])
@@ -152,7 +183,7 @@ try:
 
         if [head_x, head_y] in snake:
             logger.warning(f"Game over - Self collision! Score: {score}, Level: {level}")
-            save_score(score, level)
+            save_score(score, level, player_name)
             top_score = get_top_score()
             message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Top: " + str(top_score), True, WHITE)
             screen.blit(message, [SCREEN_WIDTH // 2 - message.get_width() // 2, SCREEN_HEIGHT // 2])
