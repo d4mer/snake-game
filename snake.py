@@ -83,17 +83,35 @@ try:
             message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Press R to restart", True, WHITE)
             screen.blit(message, [SCREEN_WIDTH // 2 - message.get_width() // 2, SCREEN_HEIGHT // 2])
             pygame.display.flip()
-            pygame.time.wait(2000)
-            snake, direction, score, food_x, food_y, speed, level = new_game()
+            waiting = True
+            while waiting:
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        running = False
+                        waiting = False
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                        snake, direction, score, food_x, food_y, speed, level = new_game()
+                        waiting = False
+            if not running:
+                break
             continue
 
         if [head_x, head_y] in snake:
             logger.warning(f"Game over - Self collision! Score: {score}, Level: {level}")
-            message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Press R", True, WHITE)
+            message = font.render("Score: " + str(score) + " - Level: " + str(level) + " - Press R to restart", True, WHITE)
             screen.blit(message, [SCREEN_WIDTH // 2 - message.get_width() // 2, SCREEN_HEIGHT // 2])
             pygame.display.flip()
-            pygame.time.wait(2000)
-            snake, direction, score, food_x, food_y, speed, level = new_game()
+            waiting = True
+            while waiting:
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        running = False
+                        waiting = False
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+                        snake, direction, score, food_x, food_y, speed, level = new_game()
+                        waiting = False
+            if not running:
+                break
             continue
 
         if head_x == food_x and head_y == food_y:
